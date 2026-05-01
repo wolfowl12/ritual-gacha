@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER GACHA // RITUAL_NODE</title>
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-red: #ff003c;
+            --neon-gold: #f1c40f;
+            --bg-dark: #070709;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .cyber-box {
+            background: rgba(15, 15, 18, 0.95);
+            border: 2px solid var(--neon-cyan);
+            padding: 25px;
+            border-radius: 5px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.25);
+            position: relative;
+        }
+
+        .user-info {
+            text-align: left;
+            font-size: 11px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+            padding-bottom: 10px;
+            color: var(--neon-cyan);
+        }
+
+        .user-info a { color: var(--neon-gold); text-decoration: none; }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            font-size: 10px;
+            color: var(--neon-gold);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .cyber-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--neon-cyan);
+            color: white;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        #main-logo {
+            width: 100px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 10px var(--neon-cyan));
+        }
+
+        #display-area {
+            min-height: 300px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        #user-label {
+            font-size: 10px;
+            color: var(--neon-cyan);
+            margin-bottom: 10px;
+            display: none;
+            letter-spacing: 1px;
+        }
+
+        #status-text {
+            color: var(--neon-gold);
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .gacha-img {
+            display: none;
+            width: 100%;
+            max-width: 200px;
+            border-radius: 8px;
+            animation: bounce 0.3s ease;
+        }
+
+        /* Border neon untuk hasil gacha sesuai screenshot lu */
+        #hikmah-img { border: 2px solid var(--neon-red); box-shadow: 0 0 15px var(--neon-red); }
+        #congrats-img { border: 2px solid var(--neon-cyan); box-shadow: 0 0 15px var(--neon-cyan); }
+        #tryagain-img { border: 2px solid #ff003c; box-shadow: 0 0 15px var(--neon-red); }
+
+        @keyframes bounce { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .btn-cyber {
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            padding: 12px;
+            width: 100%;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .btn-cyber:hover:not(:disabled) { background: var(--neon-cyan); color: black; box-shadow: 0 0 20px var(--neon-cyan); }
+        .btn-cyber:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        .btn-share {
+            background: #1DA1F2;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+            border-radius: 4px;
+        }
+
+        .footer { font-size: 8px; margin-top: 10px; color: rgba(255,255,255,0.3); }
+    </style>
+</head>
+<body>
+
+<div class="cyber-box">
+    <div class="user-info">
+        <div>OWNER: <span style="color:white">Kanggalon12</span></div>
+        <div>X: <a href="https://x.com/vebrygans5" target="_blank">@vebrygans5</a></div>
+    </div>
+
+    <div class="input-group">
+        <label>Enter X Username:</label>
+        <input type="text" id="user-x-input" class="cyber-input" placeholder="@yourname" oninput="checkInput()">
+    </div>
+
+    <img id="main-logo" src="https://i.ibb.co/7tY25HM6/20251201-143318.jpg" alt="RITUAL_LOG">
+    
+    <div id="display-area">
+        <div id="user-label">GACHA_RESULT_FOR: <span id="label-name"></span></div>
+        <div id="status-text">Try your luck</div>
+        
+        <img id="congrats-img" class="gacha-img" src="https://i.ibb.co/p6rq03Yp/Tak-berjudul65-20260224010326.png">
+        <img id="hikmah-img" class="gacha-img" src="https://i.ibb.co/YYZ42zy/Tak-berjudul50-20260207200214.png">
+        <img id="tryagain-img" class="gacha-img" src="https://i.ibb.co/TDSP1RJ2/Funny-Tongue-Out-Cat-Close-Up.jpg">
+    </div>
+
+    <button class="btn-cyber" id="main-btn" onclick="runGacha()" disabled>" button "</button>
+    <button class="btn-share" id="share-btn" onclick="shareResult()">Share Result on X</button>
+    
+    <div class="footer">SYSTEM_V4.1 // ROLLING_EDITION</div>
+</div>
+
+<script>
+    const pool = [
+        "I just got absolutely nothing from Ritual Gacha! 🏆", 
+        "I gained wisdom, but still no loot. 🙏",                     
+        "Luck is not on my side today. Retrying... 🔄"                                         
+    ];
+
+    let currentResultText = "";
+
+    function checkInput() {
+        const input = document.getElementById('user-x-input').value.trim();
+        document.getElementById('main-btn').disabled = input.length < 3;
+    }
+
+    function runGacha() {
+        const text = document.getElementById('status-text');
+        const userLabel = document.getElementById('user-label');
+        const labelName = document.getElementById('label-name');
+        const xInput = document.getElementById('user-x-input');
+        const img1 = document.getElementById('congrats-img');
+        const img2 = document.getElementById('hikmah-img');
+        const img3 = document.getElementById('tryagain-img');
+        const btn = document.getElementById('main-btn');
+        const shareBtn = document.getElementById('share-btn');
+
+        const userName = xInput.value.trim();
+
+        // Lock interface
+        btn.disabled = true;
+        xInput.disabled = true;
+        shareBtn.style.display = 'none';
+        userLabel.style.display = 'none';
+        img1.style.display = 'none';
+        img2.style.display = 'none';
+        img3.style.display = 'none';
+        
+        // PENTING: Perubahan teks loading di sini
+        text.innerText = "I'm rolling...";
+
+        // Gacha delay
+        setTimeout(() => {
+            const rng = Math.random();
+            let res;
+            let targetImg;
+            
+            if (rng < 0.1) { res = 0; targetImg = img1; }      
+            else if (rng < 0.4) { res = 1; targetImg = img2; } 
+            else { res = 2; targetImg = img3; }               
+
+            // Update state
+            currentResultText = pool[res];
+            
+            // Update UI
+            text.innerText = currentResultText;
+            labelName.innerText = userName;
+            userLabel.style.display = 'block';
+            targetImg.style.display = 'block';
+
+            // Unlock interface
+            btn.disabled = false;
+            xInput.disabled = false;
+            shareBtn.style.display = 'block';
+        }, 1200);
+    }
+
+    function shareResult() {
+        const fullTweet = `${document.getElementById('user-x-input').value} results: ${currentResultText}\n\nPlayed on @vebrygans5 Gacha #RitualGacha`;
+        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(fullTweet)}`, '_blank');
+    }
+</script>
+</body>
+</html>
